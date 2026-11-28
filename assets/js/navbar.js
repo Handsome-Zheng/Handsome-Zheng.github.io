@@ -15,46 +15,67 @@ async function loadNavbar() {
 
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
+        const dropdowns = document.querySelectorAll(".dropdown");
 
         if (!menuToggle || !navLinks) {
             throw new Error("Navbar menu elements could not be found.");
         }
 
-        // Mobile menu
+        const isHomePage =
+            window.location.pathname === "/" ||
+            window.location.pathname.endsWith("/index.html");
+
+        // -----------------------------------------
+        // MOBILE HAMBURGER MENU
+        // -----------------------------------------
+
         menuToggle.addEventListener("click", () => {
             const open = navLinks.classList.toggle("open");
             menuToggle.setAttribute("aria-expanded", open);
         });
 
-        // Experience and Projects dropdowns
-        document.querySelectorAll(".dropdown").forEach(dropdown => {
+        // -----------------------------------------
+        // EXPERIENCE AND PROJECTS DROPDOWNS
+        // -----------------------------------------
+
+        dropdowns.forEach(dropdown => {
             const toggle = dropdown.querySelector(".nav-link");
 
+            if (!toggle) return;
+
             toggle.addEventListener("click", (e) => {
-
-                // Mobile: preserve existing behavior
-                if (window.innerWidth <= 640) {
-                    e.preventDefault();
-
-                    const open = dropdown.classList.toggle("open");
-                    toggle.setAttribute("aria-expanded", open);
-
-                    return;
-                }
-
-                // Desktop: toggle dropdown
+                // Prevent navigating to the homepage anchor
+                // when clicking a dropdown heading.
                 e.preventDefault();
 
-                const open = dropdown.classList.toggle("open");
+                const isMobile = window.innerWidth <= 640;
+                const wasOpen = dropdown.classList.contains("open");
+
+                // Close other dropdowns first
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown) {
+                        otherDropdown.classList.remove("open");
+
+                        const otherToggle =
+                            otherDropdown.querySelector(".nav-link");
+
+                        if (otherToggle) {
+                            otherToggle.setAttribute("aria-expanded", "false");
+                        }
+                    }
+                });
+
+                // Toggle the selected dropdown
+                const open = !wasOpen;
+
+                dropdown.classList.toggle("open", open);
                 toggle.setAttribute("aria-expanded", open);
 
-                // On homepage, also scroll to the corresponding section
-                const isHomePage =
-                    window.location.pathname === "/" ||
-                    window.location.pathname.endsWith("/index.html");
-
-                if (isHomePage) {
-                    const targetId = toggle.getAttribute("href").split("#")[1];
+                // On the homepage, scroll to the corresponding section.
+                // Do this whether the dropdown is opening or closing.
+                if (isHomePage && !isMobile) {
+                    const href = toggle.getAttribute("href");
+                    const targetId = href.split("#")[1];
                     const targetSection = document.getElementById(targetId);
 
                     if (targetSection) {
@@ -63,6 +84,37 @@ async function loadNavbar() {
                             block: "start"
                         });
                     }
+                }
+            });
+        });
+
+        // -----------------------------------------
+        // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+        // -----------------------------------------
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".dropdown")) {
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove("open");
+
+                    const toggle = dropdown.querySelector(".nav-link");
+
+                    if (toggle) {
+                        toggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+        });
+
+        // -----------------------------------------
+        // CLOSE MOBILE MENU AFTER SELECTING A PAGE
+        // -----------------------------------------
+
+        navLinks.querySelectorAll(".dropdown-menu a, > .nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth <= 640) {
+                    navLinks.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
                 }
             });
         });

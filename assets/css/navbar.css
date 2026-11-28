@@ -13,10 +13,15 @@
 
 /* ---------- Nav ---------- */
 
-header.site-nav {
+#navbar-placeholder {
     position: sticky;
     top: 0;
     z-index: 100;
+}
+
+header.site-nav {
+    position: relative;
+    width: 100%;
     background: rgba(14, 40, 67, 0.94);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--grid-line-strong);
@@ -99,8 +104,19 @@ nav.links {
 .dropdown {
     position: relative;
 }
+nav.links > .nav-link,
+nav.links > .dropdown {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
 
+nav.links > .dropdown > .nav-link {
+    display: flex;
+    align-items: center;
+}
 .dropdown-menu {
+    display: block;
     position: absolute;
     top: calc(100% + 0.9rem);
     right: 0;
