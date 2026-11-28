@@ -1,0 +1,236 @@
+
+:root {
+    --blue-deep: #0e2843;
+    --blue-mid: #153a5e;
+    --blue-card: #1b4670;
+    --paper: #eae5d6;
+    --paper-dim: #b9c9d9;
+    --ink: #a9c4de;
+    --accent: #ff6a39;
+    --grid-line: rgba(234, 229, 214, 0.07);
+    --grid-line-strong: rgba(234, 229, 214, 0.14);
+}
+
+/* ---------- Nav ---------- */
+
+#navbar-placeholder {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header.site-nav {
+    position: relative;
+    width: 100%;
+    background: rgba(14, 40, 67, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--grid-line-strong);
+}
+
+.nav-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.brand-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+}
+
+.brand-name span {
+    color: var(--ink);
+    font-weight: 400;
+}
+
+nav.links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--paper);
+    border-color: var(--accent);
+}
+
+.nav-link.active {
+    color: var(--paper);
+    border-color: var(--accent);
+}
+
+/* ---------- Dropdown ---------- */
+
+.dropdown {
+    position: relative;
+}
+nav.links > .nav-link,
+nav.links > .dropdown {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+nav.links > .dropdown > .nav-link {
+    display: flex;
+    align-items: center;
+}
+.dropdown-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    right: 0;
+    background: var(--blue-mid);
+    border: 1px solid var(--grid-line-strong);
+    min-width: 260px;
+    padding: 0.4rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Show dropdown when hovering */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Keep dropdown open after clicking */
+.dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.6rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: var(--paper-dim);
+    border-left: 2px solid transparent;
+}
+
+.dropdown-menu a:hover {
+    border-left-color: var(--accent);
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- Mobile Menu Button ---------- */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--grid-line-strong);
+    width: 40px;
+    height: 40px;
+    color: var(--paper);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle span,
+.menu-toggle::before,
+.menu-toggle::after {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--paper);
+}
+
+.menu-toggle {
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+
+    nav.links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--blue-mid);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid var(--grid-line-strong);
+        display: none;
+    }
+
+    nav.links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        width: 100%;
+        margin-top: 0.5rem;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .dropdown.open .dropdown-menu {
+        display: block;
+    }
+}
