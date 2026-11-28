@@ -16,6 +16,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="/assets/css/navbar.css">
+
 <style>
 
   :root{
@@ -107,142 +109,6 @@
     background-color:var(--blue-deep);
 
   }
-
-  /* ---------- Nav ---------- */
-
-  header.site-nav{
-
-    position:sticky; top:0; z-index:100;
-
-    background:rgba(14,40,67,0.94);
-
-    backdrop-filter:blur(6px);
-
-    border-bottom:1px solid var(--grid-line-strong);
-
-  }
-
-  .nav-inner {
-
-  width: 100%;
-
-  max-width: none;
-
-  margin: 0;
-
-  padding: 0.8rem 1.5rem;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  box-sizing: border-box;
-
-  }
-
-  .brand{
-
-    display:flex; align-items:center; gap:0.7rem;
-
-    text-decoration:none;
-
-  }
-
-  .brand-mark{
-
-    width:38px; height:38px; border:1.5px solid var(--accent);
-
-    display:flex; align-items:center; justify-content:center;
-
-    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:0.85rem;
-
-    color:var(--accent);
-
-  }
-
-  .brand-name{font-family:'IBM Plex Mono',monospace; font-size:0.95rem; letter-spacing:0.05em; color:var(--paper);}
-
-  .brand-name span{color:var(--ink); font-weight:400;}
-
-  nav.links{display:flex; align-items:center; gap:2rem;}
-
-  .nav-link{
-
-    font-family:'IBM Plex Mono',monospace; font-size:0.82rem;
-
-    text-transform:uppercase; letter-spacing:0.08em;
-
-    text-decoration:none; color:var(--ink);
-
-    padding:0.4rem 0; border-bottom:1px solid transparent;
-
-    transition:color 0.15s, border-color 0.15s;
-
-  }
-
-  .nav-link:hover, .nav-link:focus-visible{color:var(--paper); border-color:var(--accent);}
-
-  .nav-link.active{color:var(--paper); border-color:var(--accent);}
-
-  .dropdown{position:relative;}
-
-  .dropdown-menu{
-
-    position:absolute; top:calc(100% + 0.9rem); right:0;
-
-    background:var(--blue-mid); border:1px solid var(--grid-line-strong);
-
-    min-width:260px; padding:0.4rem 0;
-
-    opacity:0; visibility:hidden; transform:translateY(-6px);
-
-    transition:opacity 0.15s, transform 0.15s, visibility 0.15s;
-
-    box-shadow:0 12px 28px rgba(0,0,0,0.35);
-
-  }
-
-  .dropdown:hover .dropdown-menu,
-
-  .dropdown:focus-within .dropdown-menu{
-
-    opacity:1; visibility:visible; transform:translateY(0);
-
-  }
-
-  .dropdown-menu a{
-
-    display:block; padding:0.6rem 1rem;
-
-    font-family:'IBM Plex Mono',monospace; font-size:0.8rem;
-
-    text-decoration:none; color:var(--paper-dim);
-
-    border-left:2px solid transparent;
-
-  }
-
-  .dropdown-menu a:hover{border-left-color:var(--accent); color:var(--paper); background:rgba(255,255,255,0.03);}
-
-  .menu-toggle{
-
-    display:none; background:none; border:1px solid var(--grid-line-strong);
-
-    width:40px; height:40px; color:var(--paper); cursor:pointer;
-
-    align-items:center; justify-content:center;
-
-  }
-
-  .menu-toggle span, .menu-toggle::before, .menu-toggle::after{
-
-    content:""; display:block; width:18px; height:2px; background:var(--paper);
-
-  }
-
-  .menu-toggle{flex-direction:column; gap:4px;}
 
   /* ---------- Hero ---------- */
 
@@ -522,25 +388,7 @@
 
     .project-grid{grid-template-columns:1fr;}
 
-    nav.links{
 
-      position:absolute; top:100%; left:0; right:0;
-
-      background:var(--blue-mid); flex-direction:column; align-items:flex-start;
-
-      padding:1rem 1.5rem; gap:1rem; border-top:1px solid var(--grid-line-strong);
-
-      display:none;
-
-    }
-
-    nav.links.open{display:flex;}
-
-    .menu-toggle{display:flex;}
-
-    .dropdown-menu{position:static; opacity:1; visibility:visible; transform:none; display:none; width:100%; margin-top:0.5rem; border:none; box-shadow:none; background:transparent;}
-
-    .dropdown.open .dropdown-menu{display:block;}
 
     .contact-block{grid-template-columns:1fr; text-align:left;}
 
@@ -554,77 +402,9 @@
 
 <body>
 
-  <!-- ============ NAV ============ -->
-
-  <header class="site-nav">
-
-    <div class="nav-inner">
-
-      <a class="brand" href="/">
-
-        <span class="brand-mark">HZ</span>
-
-        <span class="brand-name">HANDSOME ZHENG <span>/ PORTFOLIO</span></span>
-
-      </a>
-
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" id="menuToggle"></button>
-
-      <nav class="links" id="navLinks">
-
-  <a class="nav-link active" href="index.html">Home</a>
-
-  <a class="nav-link" href="projects/Coursework.html">Coursework</a>
-
-
-  <!-- Experience Dropdown -->
-
-   <div class="dropdown" id="expDropdown">
-    <a class="nav-link" href="#experience" id="expToggle">Experience ▾</a>
-
-    <div class="dropdown-menu">
-
-      <a href="projects/Joby.html">Joby Aviation Internship</a>
-
-      <a href="projects/WSP.html">WSP Internship</a>
-
-      <a href="projects/FoosballResearch.html">Columbia Creative Research Lab</a>
-
-      <a href="projects/RITECMO.html">RIT Day Labs</a>
-
-    </div>
-
-  </div>
-  <!-- Projects Dropdown -->
-
-  <div class="dropdown" id="projDropdown">
-
-    <a class="nav-link" href="#projects" id="projToggle">Projects ▾</a>
-
-    <div class="dropdown-menu">
-
-      <a href="projects/Motor.html">Custom Motor</a>
-
-      <a href="projects/F1.html">FSAE Powertrain</a>
-
-      <a href="projects/CRC.html">Combat Robotics</a>
-
-      <a href="projects/RITVex.html">RIT VEXU Robotics</a>
-
-      <a href="projects/Hackathons.html">Hackathons</a>
-
-      <a href="projects/Car.html">Model Toy Car</a>
-
-      <a href="projects/SolarTracker.html">2 Axis Solar Tracker</a>
-
-    </div>
-
-  </div>
-</nav>
-
-    </div>
-
-  </header>
+ <!-- ============ SHARED NAVBAR ============ -->
+<div id="navbar-placeholder"></div>
+<script src="/assets/js/navbar.js"></script>
   <!-- ============ HERO ============ -->
   <section class="hero blueprint-bg">
     <div class="hero-inner">
@@ -1043,24 +823,7 @@
 </footer>
 
   <script>
-    // Mobile menu toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', open);
-    });
-
-     // Mobile dropdown toggle (tap to expand instead of hover)
-    document.querySelectorAll('.dropdown').forEach(dropdown => {
-      const toggle = dropdown.querySelector('.nav-link');
-      toggle.addEventListener('click', (e) => {
-        if (window.innerWidth <= 640) {
-          e.preventDefault();
-          dropdown.classList.toggle('open');
-        }
-      });
-    });
+  
 
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
