@@ -30,8 +30,8 @@
   <img src="../assets/images/portfolioMidcentury.JPG"
        class="img-fluid rounded shadow"
        alt="Midcentury"
-       style="max-width:40%;">
-  <figcaption class="mt-2 text-muted">Midcentury</figcaption>
+       style="width:90%; max-width:1200px;">
+  <figcaption class="mt-2 text-muted">Midcentury Logo</figcaption>
 </figure>
 
 <p>
@@ -55,22 +55,85 @@ Developed mechanical systems and physical prototypes to evaluate robotic capabil
 <h2 class="mt-5">Tools &amp; Technologies</h2>
 
 <ul>
-  <li><strong>Engineering:</strong>  GD&amp;T, Structural Analysis, CAD, 3D Printing, electronics</li>
-  <li><strong>Programming &amp; Data:</strong> Python</li>
-  <li><strong>Engineering Software:</strong> Solidworks, OnShape, AI Engineering</li>
+  <li><strong>Engineering:</strong>  GD&amp;T, structural analysis, CAD, 3D printing, electronic assembly, part selection</li>
+  <li><strong>Programming &amp; Data:</strong> Python, C++</li>
+  <li><strong>Engineering Software:</strong> Solidworks, OnShape, AI engineering</li>
 </ul>
 
 
 <!-- Contributions -->
 <h2 class="mt-5">Contributions</h2>
 
+<h3 class="mt-4">Lab Setup</h3>
+
 
 <h3 class="mt-4">Conveyor Belt</h3>
+  <div class="d-flex gap-4 justify-content-center align-items-start flex-wrap">
+  <figure class="text-center">
+    <video controls
+           class="img-fluid rounded shadow"
+           style="width:100%; max-width:520px; max-height:700px; object-fit:contain;">
+      <source
+        src="../assets/videos/portfolioMidcenturyVid1.mov"
+        type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <figcaption class="mt-2 text-muted">
+      Conveyor Belt Mechanism
+    </figcaption>
+  </figure>
+
+  <figure class="text-center">
+    <video controls
+           class="img-fluid rounded shadow"
+           style="width:100%; max-width:520px; max-height:700px; object-fit:contain;">
+      <source
+        src="../assets/videos/portfolioMidcenturyVid2.mov"
+        type="video/mp4">
+      
+      Conveyer Belt Mechanism Second View
+    </video>
+
+    <figcaption class="mt-2 text-muted">
+      Second Mechanism View
+    </figcaption>
+  </figure>
+</div>
+
+<p class="mt-3">
+  Designed, built, and programmed a conveyor belt system end to end to move jars through a robot work cell for repeatable benchmark experiments. The belt is driven by a 12V Pololu gearmotor with an encoder, through a BTS7960 motor driver controlled by an ESP32. An ultrasonic sensor detects each jar and ramps the belt to a soft stop so the jar is presented at a consistent position, then restarts the belt once the jar is removed. I also wrote a WiFi dashboard hosted on the ESP32 that lets anyone on the lab network start and stop the belt, set its speed, adjust the sensor's stop distance, and monitor belt travel in real time. I owned the mechanical design, wiring, power system, and firmware.
+</p>
+
+<h4 class="mt-4 fs-6 fw-semibold text-uppercase text-muted">CAD and Mechanical Design</h4>
+
+<figure class="text-center my-4">
+  <img src="../assets/images/portfolioMidcentury2.png"
+       class="img-fluid rounded shadow"
+       alt="CAD model of the conveyor belt mechanism"
+       style="width:90%; max-width:1200px;">
+  <figcaption class="mt-2 text-muted">CAD Design</figcaption>
+</figure>
+
+<p><strong>Constraints:</strong> Quick turn-around required (3-month), Under $300, reproducable, robust, user friendly, can move 5 to 6 4in diameter jars, adjustable, easily manufactured, fits in lab space</p>
+
+<p class="mb-1"><strong>Engineering Process:</strong></p>
+<ul>
+  <li><strong>1.</strong> Identify key requirements (size, weight, purpose, reset system), constraints (cost, materials available), and parameters (reproducibility, durability, speed)</li>
+  <li><strong>2.</strong> Sketched out initial draft. Defined types of mechanism used (Rollers, ball screw, chain)  </li>
+  <li><strong>3.</strong> Developed CAD initial model in Solidworks. Used GD&amp;T to define tolerances and ensure parts fit together. Designed with intent for adjustability and manufacturability (mostly 3D printed), worked with AI to brainstorm solutions and initial design</li>
+  <li><strong>4.</strong> Calculated required torque,speed, and parameters and selected actuator essential components needed in prototype design operation</li>
+  <li><strong>5.</strong> Created URDF model of CAD and simulated operation</li>
+  <li><strong>6.</strong> Ordered and procured parts list given manufacturing capabilities</li>
+  <li><strong>7.</strong> Assembled prototype and conducted testing</li>
+  <li><strong>8.</strong> Iterated on design based on testing feedback</li>
+</ul>
 
 
 <!-- Return -->
 <a href="../index.html" class="btn btn-primary mt-4">
   ← Return to Home
+
 </a>
 
   </section>
